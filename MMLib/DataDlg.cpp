@@ -259,8 +259,7 @@ void CDataDlg::NextReadFile()
 			SCAN_IMAGE_INFO oImageInfo;
 			GetImageInfo(hDIB, &oImageInfo);
 			UpdateData(TRUE);
-			m_sTitle = RemoveDir(fileName);
-			m_sTitle = RemoveExt(m_sTitle);
+			m_sTitle = RemoveExt(RemoveDir(fileName));
 			UpdateData(FALSE);
 			SetPicture(hDIB, &oImageInfo);
 		}
@@ -681,9 +680,7 @@ void CDataDlg::AutoNumbering(BOOL bNext)
 void CDataDlg::OnTextData()
 {
 	CTextDlg dlg;
-
 	dlg.m_sText = m_sTextData;
-
 	if (dlg.DoModal() == IDOK) {
 		m_sTextData = dlg.m_sText;
 		m_bUpdateText = TRUE;

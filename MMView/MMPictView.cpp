@@ -239,7 +239,7 @@ void CMMPictView::DrawIcon(CDC *pDC)
 	RECT rect;
 	GetClientRect(&rect);
 
-	const int nColumn = max((rect.right - PICT_MARGIN) / (PICT_WIDTH + PICT_MARGIN), 1);
+	const int nColumn = std::max(((int)rect.right - PICT_MARGIN) / (PICT_WIDTH + PICT_MARGIN), 1);
 
 	CFont *pFontOrg = pDC->SelectObject(&pDoc->m_oFont);
 

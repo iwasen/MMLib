@@ -100,7 +100,7 @@ void CMmlWrite::Close()
 	for (pItemNameList = m_pItemNameListTop, n = 0; pItemNameList != NULL; pItemNameList = pItemNameListNext, n++) {
 		pItemNameListNext = pItemNameList->pChain;
 		memset(aItemName, ' ', sizeof(aItemName));
-		memcpy(aItemName, (LPCSTR)pItemNameList->sItemName, min(pItemNameList->sItemName.GetLength(), sizeof(aItemName)));
+		memcpy(aItemName, (LPCSTR)pItemNameList->sItemName, std::min((size_t)pItemNameList->sItemName.GetLength(), sizeof(aItemName)));
 		m_oFile.Write(aItemName, sizeof(aItemName));
 		delete pItemNameList;
 	}

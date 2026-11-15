@@ -5,20 +5,23 @@
 
 #pragma once
 
-#define _WIN32_WINNT  0x0501
-#define WINVER	0x0501
+#define _WIN32_WINNT  0x0601
+#define WINVER	0x0601
 
 #define VC_EXTRALEAN		// Windows ヘッダーから殆ど使用されないスタッフを除外します。
+#define NOMINMAX			// min(),max()を除外
 
 #include <afxwin.h>         // MFC のコアおよび標準コンポーネント
 #include <afxext.h>         // MFC の拡張部分
 #include <afxcview.h>
-#include <afxdisp.h>        // MFC の OLE オートメーション クラス
+//#include <afxdisp.h>        // MFC の OLE オートメーション クラス
 #ifndef _AFX_NO_AFXCMN_SUPPORT
 #include <afxcmn.h>			// MFC の Windows コモン コントロール サポート
 #include <afxole.h>
 #endif // _AFX_NO_AFXCMN_SUPPORT
-#include <afxdlgs.h>
+//#include <afxdlgs.h>
+
+#include <algorithm>
 
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Developer Studio は前行の直前に追加の宣言を挿入します。

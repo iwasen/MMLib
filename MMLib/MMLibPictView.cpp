@@ -257,7 +257,7 @@ void CMMLibPictView::DrawList(CDC *pDC, CItem *pItem)
 		nPictHeight = PICT_HEIGHT * 2;
 	}
 
-	const int nColumn = max((rect.right - PICT_MARGIN) / (nPictWidth + PICT_MARGIN), 1);
+	const int nColumn = std::max(((int)rect.right - PICT_MARGIN) / (nPictWidth + PICT_MARGIN), 1);
 
 	CFont *pFontOrg = pDC->SelectObject(&m_oFont);
 

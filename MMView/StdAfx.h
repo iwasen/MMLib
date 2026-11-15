@@ -3,20 +3,25 @@
 //            プロジェクト専用のインクルード ファイルを記述します。
 //
 
-#define _WIN32_WINNT  0x0501
-#define WINVER	0x0501
+#pragma once
+
+#define _WIN32_WINNT  0x0601
+#define WINVER	0x0601
 
 #define VC_EXTRALEAN		// Windows ヘッダーから殆ど使用されないスタッフを除外します。
+#define NOMINMAX			// min(),max()を除外
 
 #include <afxwin.h>         // MFC のコアおよび標準コンポーネント
 #include <afxext.h>         // MFC の拡張部分
 #include <afxcview.h>
-#include <afxdisp.h>        // MFC のオートメーション クラス
+//#include <afxdisp.h>        // MFC のオートメーション クラス
 #include <afxdtctl.h>		// MFC の Internet Explorer 4 コモン コントロール サポート
 #ifndef _AFX_NO_AFXCMN_SUPPORT
 #include <afxcmn.h>			// MFC の Windows コモン コントロール サポート
 #endif // _AFX_NO_AFXCMN_SUPPORT
 #include <afxmt.h>
+
+#include <algorithm>
 
 //{{AFX_INSERT_LOCATION}}
 // Microsoft Visual C++ は前行の直前に追加の宣言を挿入します。

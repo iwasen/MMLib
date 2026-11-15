@@ -1,7 +1,7 @@
 // HyperLink.cpp : インプリメンテーション ファイル
 //
 
-#include "stdafx.h"
+#include "StdAfx.h"
 #include "HyperLink.h"
 
 /////////////////////////////////////////////////////////////////////////////
