@@ -2,9 +2,6 @@
 #include "MMLib.h"
 #include "Mml.h"
 #include "PictFile.h"
-#include <mapi.h>
-#include <sys/stat.h>
-#include <shlwapi.h>
 
 CImageList g_oImageList;
 CImageList g_oImageList2;
@@ -62,14 +59,12 @@ void FormatDate(const CString &sStrIn, CString &sStrOut)
 {
 	LPCSTR pDate = sStrIn;
 
-	sStrOut.Format("%.4s/%.2s/%.2s %.2s:%.2s",
-			pDate, pDate + 4, pDate + 6,
-			pDate + 8, pDate + 10);
+	sStrOut.Format("%.4s/%.2s/%.2s %.2s:%.2s", pDate, pDate + 4, pDate + 6, pDate + 8, pDate + 10);
 }
 
 HDIB MakeSmallPicture(HDIB hDIB1, int nWidth, int nHeight)
 {
-	short nWidth1, nHeight1, nColor;
+	SHORT nWidth1, nHeight1, nColor;
 
 	if (MMPictureGetInfo(hDIB1, &nWidth1, &nHeight1, &nColor) != 0)
 		return NULL;
@@ -283,7 +278,6 @@ void MakeFilterString2(LPCSTR pKeyword, CString &sFolderFilter, CString &sDataFi
 
 static void MakeFilterSub(CString &sStr, LPCSTR pOption, LPCSTR pFieldName, LPCSTR pOperation, LPCSTR pFind, BOOL bAnd)
 {
-
 	if (*pFind != '\0') {
 		if (!sStr.IsEmpty())
 			sStr += bAnd ? "&" : "|";
@@ -334,7 +328,6 @@ void MakeID(char prefix, DWORD nNumber, CString &sID)
 int GetPictureBitCount(HDIB hDIB)
 {
 	LPBITMAPINFOHEADER lpBmi;
-
 	if ((lpBmi = (LPBITMAPINFOHEADER)::GlobalLock(hDIB)) == NULL) {
 		::GlobalFree(hDIB);
 		return 0;
@@ -365,21 +358,21 @@ short GetMMType(HDIB hDIB)
 BOOL MakeTempFile(CItem *pItem, CString &sFileName, int nSupportFile, BOOL bReadIniFile, BOOL bDeleteTemp)
 {
 	CWaitCursor wait;
-	CItemFolder *pItemFolder;
-	CItemData *pItemData;
-	CItemFind *pItemFind;
-	char tempPath[MAX_PATH];
-	CString sTitle;
-	CString sTempFile;
 
 	DeleteTempFile(g_sTempFile);
 	g_sTempFile.Empty();
 
+	char tempPath[MAX_PATH];
 	::GetTempPath(sizeof(tempPath), tempPath);
 	size_t len = strlen(tempPath);
 	if (tempPath[len - 1] != '\\')
 		strcat(tempPath, "\\");
 
+	CItemFolder *pItemFolder;
+	CItemData *pItemData;
+	CItemFind *pItemFind;
+	CString sTitle;
+	CString sTempFile;
 	for ( ; pItem != NULL; pItem = pItem->m_pNextSelected) {
 		switch (pItem->m_nItemType) {
 		case ITEM_FOLDER:
@@ -427,16 +420,6 @@ BOOL MakeTempFile(CItem *pItem, CString &sFileName, int nSupportFile, BOOL bRead
 
 BOOL MakeMmlFile(CItem *pItem, LPCSTR pFileName, BOOL bReadIniFile)
 {
-	FOLDERREC *pFolderRec;
-	FINDREC *pFindRec;
-	CItemFolder *pItemFolder;
-	CItemFind *pItemFind;
-	CItemData *pItemData;
-	DATAREC *pDataRec;
-	LPCSTR pPict;
-	long nSize;
-	CString sText;
-
 	switch (pItem->m_nItemType) {
 	case ITEM_FOLDER:
 		if (((CItemFolder *)pItem)->m_nFolderType != FTYPE_DFOLDER)
@@ -454,6 +437,11 @@ BOOL MakeMmlFile(CItem *pItem, LPCSTR pFileName, BOOL bReadIniFile)
 	if (!mml.Create(pFileName))
 		return FALSE;
 
+	FOLDERREC *pFolderRec;
+	FINDREC *pFindRec;
+	CItemFolder *pItemFolder;
+	CItemFind *pItemFind;
+	CString sText;
 	switch (pItem->m_nItemType) {
 	case ITEM_FOLDER:
 		pItemFolder = (CItemFolder *)pItem;
@@ -488,13 +476,15 @@ BOOL MakeMmlFile(CItem *pItem, LPCSTR pFileName, BOOL bReadIniFile)
 		if (pItem->m_nItemType != ITEM_DATA)
 			continue;
 
-		pItemData = (CItemData *)pItem;
+		CItemData *pItemData = (CItemData *)pItem;
+		LPCSTR pPict;
+		long nSize;
 		if ((pPict = pPictFile->ReadPict(pItemData, PICTFILE_ALL, &nSize)) == NULL)
 			continue;
 
 		mml.NextPage();
 
-		pDataRec = &pItemData->m_oDataRec;
+		DATAREC *pDataRec = &pItemData->m_oDataRec;
 		mml.WriteItem("CDATE", (LPCSTR)pDataRec->sCreateDate, pDataRec->sCreateDate.GetLength());
 		mml.WriteItem("UDATE", (LPCSTR)pDataRec->sUpdateDate, pDataRec->sUpdateDate.GetLength());
 		mml.WriteItem("CREATOR", (LPCSTR)pDataRec->sCreator, pDataRec->sCreator.GetLength());
@@ -518,15 +508,14 @@ BOOL MakeMmlFile(CItem *pItem, LPCSTR pFileName, BOOL bReadIniFile)
 
 BOOL MakePictFile(CItemData *pItemData, CString &sTempFile, int nSupportFile, BOOL bReadIniFile)
 {
-	LPCSTR pPict;
-	long nSize;
-
 	nSupportFile &= PICTFILE_DEFAULT;
 
 	CPictFile *pPictFile = new CPictFile;
 	if (bReadIniFile)
 		pPictFile->ReadIniFile();
 
+	LPCSTR pPict;
+	long nSize;
 	if ((pPict = pPictFile->ReadPict(pItemData, nSupportFile, &nSize)) == NULL) {
 		delete pPictFile;
 		return FALSE;
@@ -586,7 +575,6 @@ void DeleteTempFile(CString &sFileName)
 void CheckFileName(CString &sFileName)
 {
 	int n;
-
 	while ((n = sFileName.FindOneOf(":<>\\/*?| ")) != -1)
 		sFileName.SetAt(n, '_');
 }
@@ -594,7 +582,6 @@ void CheckFileName(CString &sFileName)
 int CheckFileType(LPCSTR pFileName)
 {
 	LPCSTR p;
-
 	if ((p = strrchr(pFileName, '.')) == NULL)
 		return 0;
 
@@ -781,11 +768,8 @@ void GetNewFolder(LPCSTR pDir, LPCSTR pPrefix, CString &sPath)
 void DeleteDirectory(LPCSTR pDirName)
 {
 	WIN32_FIND_DATA	oFindBuf;
-
 	CString sDir = pDirName;
-
-	HANDLE hdir = FindFirstFile(sDir + "\\*", &oFindBuf);
-	if (hdir != INVALID_HANDLE_VALUE) {
+	if (HANDLE hdir = FindFirstFile(sDir + "\\*", &oFindBuf); hdir != INVALID_HANDLE_VALUE) {
 		CString sPath;
 		do {
 			sPath = sDir + "\\" + oFindBuf.cFileName;
@@ -869,13 +853,13 @@ CString RemoveExt(const CString &sFileName)
 
 CItemInbox *OpenInbox()
 {
-	CMMPcsDB *pPcsDB;
-	FOLDERREC oFolderRec;
 	CString sDir;
-
 	::GetInboxDir(sDir);
 
 	g_bNoDispError = TRUE;
+
+	CMMPcsDB *pPcsDB;
+	FOLDERREC oFolderRec;
 	if ((pPcsDB = g_pMMLibDB->OpenMMLibrary(CHT_LOCAL, "", sDir, FALSE)) != NULL) {
 		pPcsDB->ReadLibraryEx(&oFolderRec);
 	} else {
@@ -955,7 +939,6 @@ void AutoNextNumbering(CString &sCode, int nStep)
 {
 	static constexpr char number[] = "0123456789";
 	int n;
-
 	if ((n = sCode.FindOneOf(number)) == -1)
 		return;
 

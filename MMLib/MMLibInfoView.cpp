@@ -6,7 +6,7 @@
 #include "MainFrm.h"
 #include "MMLibInfoView.h"
 #include "FindDb.h"
-#include "afxinet.h"
+#include <afxinet.h>
 
 /////////////////////////////////////////////////////////////////////////////
 // CMMLibInfoView
@@ -635,7 +635,7 @@ void CMMLibInfoView::OnBnClickedButtonSoundFile()
 		CWaitCursor waitCursor;
 		HWAVEDATA hWaveData;
 
-		if (MMWaveReadFile(&hWaveData, (LPSTR)(LPCSTR)dlg.GetPathName()) == 0) {
+		if (MMWaveReadFile(&hWaveData, dlg.GetPathName()) == 0) {
 			pItemData->m_pPcsDB->m_oDataDB.DBChgIdx(2);
 			pItemData->m_pPcsDB->m_oDataDB.DBSearch(pItemData->m_oDataRec.sDataID, LEN_ID);
 			MMWaveWriteDB(hWaveData, pItemData->m_pPcsDB->m_oDataDB.GetFCB(), SOUND_FIELD, MMTYPE_FLAC);

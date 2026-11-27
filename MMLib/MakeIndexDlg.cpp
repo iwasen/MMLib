@@ -77,23 +77,20 @@ int CMakeIndexDlg::SetLibraryListBox()
 
 BOOL CMakeIndexDlg::CreateAllIndex()
 {
-	HTREEITEM hItem;
-	CItem *pItem;
 	CPcserve oPcserve;
 	CPSDB oDb;
-	BOOL bSel = FALSE;
-	const int n = m_cLibraryList.GetCount();
-
 	if (!CreateKeywordIndex(oPcserve, oDb)) {
 		::AfxMessageBox(IDS_CREAE_KEYWORD_INDEX_FAIL);
 		return FALSE;
 	}
 
+	BOOL bSel = FALSE;
+	const int n = m_cLibraryList.GetCount();
 	for (int i = 0; i < n; i++) {
 		if (m_cLibraryList.GetSel(i)) {
-			hItem = (HTREEITEM)m_cLibraryList.GetItemData(i);
+			HTREEITEM hItem = (HTREEITEM)m_cLibraryList.GetItemData(i);
 
-			pItem = (CItem *)g_pTreeCtrl->GetItemData(hItem);
+			CItem *pItem = (CItem *)g_pTreeCtrl->GetItemData(hItem);
 			if (pItem->m_nItemType == ITEM_PENDING)
 				m_pDocument->UpdateAllViews(NULL, VIEWHINT_SELECTITEM, pItem);
 
@@ -134,14 +131,15 @@ BOOL CMakeIndexDlg::CreateKeywordIndex(CPcserve &oPcserve, CPSDB &oDB)
 		{"REMARK",  'C', LEN_REMARK,     0},	// 備考
 		{"KEYWORD", 'C', LEN_KEYWORD,    0}		// キーワード
 	};
-	CString dir, path;
 
 	if (oPcserve.Connect(CHT_LOCAL, "", "MMLIB") != 0)
 		return FALSE;
 
+	CString dir;
 	::GetKeywordDir(dir);
 	CreateDirectoryAll(dir);
 
+	CString path;
 	path.Format("%s\\%s", (LPCSTR)dir, FN_KEYWORD_DBF);
 	if (oDB.DBCreate(oPcserve, path, field, ARRAY_SIZE(field)) != 0)
 		return FALSE;

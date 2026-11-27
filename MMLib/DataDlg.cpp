@@ -255,7 +255,7 @@ void CDataDlg::NextReadFile()
 		const CString &fileName = m_pReadFileName[m_nReadCount++];
 
 		HDIB hDIB = NULL;
-		if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)fileName) == 0) {
+		if (MMPictureReadFile(&hDIB, fileName) == 0) {
 			SCAN_IMAGE_INFO oImageInfo;
 			GetImageInfo(hDIB, &oImageInfo);
 			UpdateData(TRUE);
@@ -347,7 +347,7 @@ void CDataDlg::GetPicture(int nMode)
 					while (pos != NULL) {
 						UpdateWindow();
 						pathName = dlg.GetNextPathName(pos);
-						if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)pathName) == 0) {
+						if (MMPictureReadFile(&hDIB, pathName) == 0) {
 							m_sTitle = RemoveDir(pathName);
 							m_sTitle = RemoveExt(m_sTitle);
 							UpdateData(FALSE);
@@ -361,7 +361,7 @@ void CDataDlg::GetPicture(int nMode)
 			} else {
 				dlg.m_ofn.lpstrTitle = GetString(IDS_SELECT_PICT_FILE);
 				if (dlg.DoModal() == IDOK) {
-					if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)dlg.GetPathName()) == 0)
+					if (MMPictureReadFile(&hDIB, dlg.GetPathName()) == 0)
 						GetImageInfo(hDIB, &oImageInfo);
 					else
 						::AfxMessageBox(IDS_READ_PICT_FILE_FAIL);
@@ -861,7 +861,7 @@ void CDataDlg::OnLButtonUp(UINT nFlags, CPoint point)
 HDIB CDataDlg::GetWindowDIB(CWnd *pWnd)
 {
 	CRect rect;
-	pWnd->GetWindowRect(&rect);
+	pWnd->GetWindowRect(rect);
 	const int nWidth = rect.Width();
 	const int nHeight = rect.Height();
 

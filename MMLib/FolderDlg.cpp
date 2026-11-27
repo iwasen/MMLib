@@ -47,7 +47,6 @@ BOOL CFolderDlg::OnInitDialog()
 void CFolderDlg::OnTextData()
 {
 	CTextDlg dlg;
-
 	dlg.m_sText = m_sTextData;
 	dlg.DoModal();
 	m_sTextData = dlg.m_sText;
@@ -116,7 +115,6 @@ void CFolderNewDlg::OnOK()
 void CFolderNewDlg::OnTextData()
 {
 	CTextDlg dlg;
-
 	dlg.m_sText = m_sTextData;
 	dlg.DoModal();
 	m_sTextData = dlg.m_sText;

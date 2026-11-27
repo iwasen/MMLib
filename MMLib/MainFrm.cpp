@@ -118,9 +118,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	m_wndComboBox.AddString("25%");
 	m_wndComboBox.LimitText(4);
 
-	if (!m_wndStatusBar.Create(this) ||
-		!m_wndStatusBar.SetIndicators(indicators,
-		  sizeof(indicators)/sizeof(UINT)))
+	if (!m_wndStatusBar.Create(this) || !m_wndStatusBar.SetIndicators(indicators, sizeof(indicators)/sizeof(UINT)))
 	{
 		TRACE0("Failed to create status bar\n");
 		return -1;      // ì¬‚ÉŽ¸”s
@@ -167,8 +165,6 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 	const int nBottom = pWinApp->GetProfileInt(g_sSectionMainWindow, "Bottom", 0);
 
 	if (nRight != 0 && nBottom != 0) {
-//		cs.x = left;
-//		cs.y = top;
 		cs.cx = nRight - nLeft;
 		cs.cy = nBottom - nTop;
 	}
@@ -193,8 +189,7 @@ BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/, CCreateContext* pContex
 	}
 
 	// add the first splitter pane - the default view in column 0
-	if (!m_wndSplitter.CreateView(0, 0,
-		pContext->m_pNewViewClass, CSize(pWinApp->GetProfileInt(g_sSectionMainWindow, "Width", 200), 0), pContext))
+	if (!m_wndSplitter.CreateView(0, 0, pContext->m_pNewViewClass, CSize(pWinApp->GetProfileInt(g_sSectionMainWindow, "Width", 200), 0), pContext))
 	{
 		TRACE0("Failed to create first pane\n");
 		return FALSE;
@@ -237,24 +232,21 @@ BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT /*lpcs*/, CCreateContext* pContex
 	m_wndSplitter2.SetRowInfo(0, nHeight1, 0);
 
 	// add the first splitter pane - the default view in column 0
-	if (!m_wndSplitter3.CreateView(0, 0,
-		RUNTIME_CLASS(CMMLibInfoView), CSize(0, nHeight2), pContext))
+	if (!m_wndSplitter3.CreateView(0, 0, RUNTIME_CLASS(CMMLibInfoView), CSize(0, nHeight2), pContext))
 	{
 		TRACE0("Failed to create first pane\n");
 		return FALSE;
 	}
 
 	// add the first splitter pane - the default view in column 0
-	if (!m_wndSplitter3.CreateView(1, 0,
-		RUNTIME_CLASS(CMMLibListView), CSize(0, 0), pContext))
+	if (!m_wndSplitter3.CreateView(1, 0, RUNTIME_CLASS(CMMLibListView), CSize(0, 0), pContext))
 	{
 		TRACE0("Failed to create first pane\n");
 		return FALSE;
 	}
 
 	// add the first splitter pane - the default view in column 0
-	if (!m_wndSplitter2.CreateView(1, 0,
-		RUNTIME_CLASS(CMMLibTextView), CSize(0, 0), pContext))
+	if (!m_wndSplitter2.CreateView(1, 0, RUNTIME_CLASS(CMMLibTextView), CSize(0, 0), pContext))
 	{
 		TRACE0("Failed to create first pane\n");
 		return FALSE;
@@ -573,14 +565,9 @@ void CMainFrame::SetToolbar()
 
 void CMainFrame::RefreshTransMenu()
 {
-	CWinApp *pWinApp = ::AfxGetApp();
 	CMenu* pTopMenu = GetMenu();
 	CMenu* pTransMenu = pTopMenu->GetSubMenu(5);
-	CString sEntry;
-	CString sAppName;
 	MENUITEMINFO mii;
-	HICON hIcon = NULL;
-	int nIcon;
 
 	while (pTransMenu->GetMenuItemCount() > 2) {
 		pTransMenu->GetMenuItemInfo(0, &mii, TRUE);
@@ -589,6 +576,7 @@ void CMainFrame::RefreshTransMenu()
 		pTransMenu->DeleteMenu(0, MF_BYPOSITION);
 	}
 
+	CWinApp *pWinApp = ::AfxGetApp();
 	m_nTransMenu = pWinApp->GetProfileInt(g_sSectionTransfer, "Num", 0);
 	const int nMenuIcon = pWinApp->GetProfileInt(g_sSectionTransfer, "MenuIcon", 1);
 
@@ -596,6 +584,10 @@ void CMainFrame::RefreshTransMenu()
 		delete[] m_pTransMenu;
 	m_pTransMenu = new TransMenu[m_nTransMenu];
 
+	CString sEntry;
+	CString sAppName;
+	int nIcon;
+	HICON hIcon = NULL;
 	for (int i = 0; i < m_nTransMenu; i++) {
 		sEntry.Format("AppName%d", i);
 		sAppName = " " + pWinApp->GetProfileString(g_sSectionTransfer, sEntry);

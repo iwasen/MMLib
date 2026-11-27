@@ -137,23 +137,13 @@ CString CFindKeywordView::GetFilter(CString &sKeywords)
 
 BOOL CFindKeywordView::FindKeyword(LPCSTR pFilter)
 {
-	CString sDir, sPath;
-	int nRead;
-	KEYWORDBUF oKeywordBuf;
-	KEYWORDREC oKeywordRec;
-	CListCtrl &lc = GetListCtrl();
-	int nItem = 0;
-	int nImage;
-	CString sStr;
-	CSelectItem *pSelectItem;
-	int nRecSize;
-
 	DeleteAllItems();
 
 	CPcserve oPcserve;
 	if (oPcserve.Connect(CHT_LOCAL, "", "MMLIB") != 0)
 		return FALSE;
 
+	CString sDir, sPath;
 	::GetKeywordDir(sDir);
 	sPath.Format("%s\\%s", (LPCSTR)sDir, FN_KEYWORD_DBF);
 	CPSDB oDb;
@@ -162,6 +152,7 @@ BOOL CFindKeywordView::FindKeyword(LPCSTR pFilter)
 		return TRUE;
 	}
 
+	int nRecSize;
 	if (oDb.DBRecSize(&nRecSize) != 0)
 		return FALSE;
 
@@ -175,13 +166,20 @@ BOOL CFindKeywordView::FindKeyword(LPCSTR pFilter)
 	if (oDb.DBSetFilter(pFilter) != 0)
 		return FALSE;
 
+	CListCtrl &lc = GetListCtrl();
+	int nItem = 0;
+	int nRead;
+	int nImage;
+	CString sStr;
+	KEYWORDBUF oKeywordBuf;
+	KEYWORDREC oKeywordRec;
 	while (oDb.DBReadNext(1, &oKeywordBuf, &nRead) == 0) {
 		if (nRead == 0)
 			break;
 
 		oDb.DBGetFieldBuf(&oKeywordBuf, &oKeywordRec);
 
-		pSelectItem = new CSelectItem;
+		CSelectItem *pSelectItem = new CSelectItem;
 		pSelectItem->m_sLibraryID = oKeywordRec.sLibraryID;
 
 		if (oKeywordRec.sIdType == FIND_TYPE_FOLDER) {
@@ -250,19 +248,18 @@ int CALLBACK CFindKeywordView::CompareItems(LPARAM lParam1, LPARAM lParam2, LPAR
 {
 	CFindKeywordView *pView = (CFindKeywordView *)lParamSort;
 	const CListCtrl &lc = pView->GetListCtrl();
-	int nIndex1, nIndex2;
 
 	LV_FINDINFO oFindInfo1{
 		.flags = LVFI_PARAM,
 		.lParam = lParam1
 	};
-	nIndex1 = lc.FindItem(&oFindInfo1);
+	int nIndex1 = lc.FindItem(&oFindInfo1);
 
 	LV_FINDINFO oFindInfo2{
 		.flags = LVFI_PARAM,
 		.lParam = lParam2
 	};
-	nIndex2 = lc.FindItem(&oFindInfo2);
+	int nIndex2 = lc.FindItem(&oFindInfo2);
 
 	return lc.GetItemText(nIndex1, pView->m_nSortItem).CompareNoCase(lc.GetItemText(nIndex2, pView->m_nSortItem)) * pView->m_nSortDir;
 }
@@ -321,8 +318,7 @@ void CFindKeywordView::SelectNext()
 
 	if (lc.GetItemCount() != 0) {
 		int nItem = 0;
-		POSITION pos = lc.GetFirstSelectedItemPosition();
-		if (pos != NULL) {
+		if (POSITION pos = lc.GetFirstSelectedItemPosition(); pos != NULL) {
 			const int nNextItem = lc.GetNextSelectedItem(pos) + 1;
 			if (nNextItem < lc.GetItemCount())
 				nItem = nNextItem;

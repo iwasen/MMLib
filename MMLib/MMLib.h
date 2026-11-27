@@ -16,7 +16,6 @@
 #include "DbRec.h"
 #include "Global.h"
 #include "MyCtrl.h"
-#include "ddeml.h"
 #include "Dpi.h"
 
 /////////////////////////////////////////////////////////////////////////////

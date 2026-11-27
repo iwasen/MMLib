@@ -22,14 +22,11 @@ CItem::CItem()
 
 CItem::~CItem()
 {
-	POSITION pos;
-	HANDLE hMem;
-
-	if ((pos = m_oItemList.Find(this)) != NULL)
+	if (POSITION pos = m_oItemList.Find(this); pos != NULL)
 		m_oItemList.RemoveAt(pos);
 
 	if (::AfxGetApp()->m_pMainWnd->OpenClipboard()) {
-		if ((hMem = ::GetClipboardData(g_nCFMMLibrary)) != NULL) {
+		if (HANDLE hMem = ::GetClipboardData(g_nCFMMLibrary); hMem != NULL) {
 			CItem *pItem = *(CItem **)::GlobalLock(hMem);
 			::GlobalUnlock(hMem);
 			if (pItem == this) {

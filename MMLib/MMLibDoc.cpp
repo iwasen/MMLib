@@ -1858,7 +1858,7 @@ BOOL CMMLibDoc::ExportData(CItemData *pItemData)
 
 	dlg.m_ofn.lpstrTitle = GetString(IDS_EXPORT_FILE);
 	if (dlg.DoModal() == IDOK) {
-		if (MMPictureWriteFile(hDIB, (LPSTR)(LPCSTR)dlg.GetPathName()) != 0) {
+		if (MMPictureWriteFile(hDIB, dlg.GetPathName()) != 0) {
 			::GlobalFree(hDIB);
 			return FALSE;
 		}
@@ -2114,7 +2114,7 @@ void CMMLibDoc::ImportPictFile(const CString *pFileName, int nFileName, CItemFol
 	} else {
 		HDIB hDIB, hDIB2;
 		hDIB = hDIB2 = NULL;
-		if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)*pFileName) != 0)
+		if (MMPictureReadFile(&hDIB, *pFileName) != 0)
 			return;
 		hDIB2 = MakeSmallPicture(hDIB, PICT_WIDTH, PICT_HEIGHT);
 
@@ -2278,7 +2278,7 @@ void CMMLibDoc::ImportPpmFile(LPCSTR pFileName, CItemFolder *pItemFolder)
 						do {
 							if (!(oFindBuf.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
 								hDIB = hDIB2 = NULL;
-								if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)(path + "\\" + oFindBuf.cFileName)) != 0)
+								if (MMPictureReadFile(&hDIB, path + "\\" + oFindBuf.cFileName) != 0)
 									continue;
 								if (hDIB != NULL)
 									hDIB2 = MakeSmallPicture(hDIB, PICT_WIDTH, PICT_HEIGHT);
@@ -2323,7 +2323,7 @@ void CMMLibDoc::ImportPpmFile(LPCSTR pFileName, CItemFolder *pItemFolder)
 				}
 			} else {
 				hDIB = hDIB2 = NULL;
-				if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)(dir + "\\" + oFindBuf.cFileName)) != 0)
+				if (MMPictureReadFile(&hDIB, dir + "\\" + oFindBuf.cFileName) != 0)
 					continue;
 				if (hDIB != NULL)
 					hDIB2 = MakeSmallPicture(hDIB, PICT_WIDTH, PICT_HEIGHT);
@@ -3186,7 +3186,7 @@ void CMMLibDoc::ImportPdfFile(LPCSTR pFileName, CItemFolder *pItemFolder)
 			nPageNo = atoi(sFileName.Right(sFileName.GetLength() - sFileName.ReverseFind('_') - 1));
 
 			hDIB = hDIB2 = NULL;
-			if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)(oFileFind.GetFilePath())) != 0)
+			if (MMPictureReadFile(&hDIB, oFileFind.GetFilePath()) != 0)
 				continue;
 			if (hDIB != NULL)
 				hDIB2 = MakeSmallPicture(hDIB, PICT_WIDTH, PICT_HEIGHT);

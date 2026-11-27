@@ -5,7 +5,6 @@
 #include "MMLib.h"
 #include "FindPictDlg.h"
 #include "MakePictIndex.h"
-#include <math.h>
 
 #define FIND_LIST_NUM	1000
 #define DISP_LIST_NUM	200
@@ -79,7 +78,6 @@ void CFindPictDlg::InsertColumns()
 void CFindPictDlg::OnBnClickedButtonMakeIndex()
 {
 	CMakePictIndex dlg;
-
 	dlg.m_pPcsDB = m_pItemData->m_pPcsDB;
 	dlg.DoModal();
 
@@ -164,11 +162,9 @@ void CFindPictDlg::SetListData()
 
 void CFindPictDlg::GetPictList(int nFactorIndex, CArray <PICT_LIST, PICT_LIST &> &aPictList)
 {
-	FINDPICTBUF oFindPictBuf;
 	FINDPICTREC oFindPictRec;
 	int nIndexNo;
 	CString *pFactor;
-	BOOL bBof, bEof;
 
 	switch (nFactorIndex) {
 	case 1:
@@ -187,6 +183,8 @@ void CFindPictDlg::GetPictList(int nFactorIndex, CArray <PICT_LIST, PICT_LIST &>
 		return;
 	}
 
+	FINDPICTBUF oFindPictBuf;
+	BOOL bBof, bEof;
 	CPSDB &oFindPictDB = m_pItemData->m_pPcsDB->m_oFindPictDB;
 	oFindPictDB.DBChgIdx(1);
 	oFindPictDB.DBSearch(m_pItemData->m_oDataRec.sDataID, LEN_ID);
@@ -222,9 +220,8 @@ void CFindPictDlg::GetPictList(int nFactorIndex, CArray <PICT_LIST, PICT_LIST &>
 
 void CFindPictDlg::OnLvnItemchangedListFind(NMHDR *pNMHDR, LRESULT *pResult)
 {
-	LPNMLISTVIEW pNMLV = reinterpret_cast<LPNMLISTVIEW>(pNMHDR);
-
 	if (m_nInit) {
+		LPNMLISTVIEW pNMLV = reinterpret_cast<LPNMLISTVIEW>(pNMHDR);
 		if (pNMLV->uNewState & LVIS_SELECTED) {
 			CPSDB &oDataDB = m_pItemData->m_pPcsDB->m_oDataDB;
 			CSelectItem oSelectItem;
@@ -292,8 +289,7 @@ void CFindPictDlg::OnBnClickedButtonNext()
 {
 	if (m_cListFind.GetItemCount() != 0) {
 		int nItem = 0;
-		POSITION pos = m_cListFind.GetFirstSelectedItemPosition();
-		if (pos != NULL) {
+		if (POSITION pos = m_cListFind.GetFirstSelectedItemPosition(); pos != NULL) {
 			const int nNextItem = m_cListFind.GetNextSelectedItem(pos) + 1;
 			if (nNextItem < m_cListFind.GetItemCount())
 				nItem = nNextItem;

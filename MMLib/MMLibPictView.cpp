@@ -806,7 +806,7 @@ void CMMLibPictView::EditPictureSub()
 	const DWORD attr = ::GetFileAttributes(sTempFile);
 	if (attr & FILE_ATTRIBUTE_ARCHIVE) {
 		HDIB hDIB;
-		if (MMPictureReadFile(&hDIB, (LPSTR)(LPCSTR)sTempFile) == 0)
+		if (MMPictureReadFile(&hDIB, sTempFile) == 0)
 			SendMessage(WM_UPDATEPICT, 0, (LPARAM)hDIB);
 	}
 

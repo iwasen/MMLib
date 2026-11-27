@@ -75,7 +75,6 @@ BOOL CFindSimpleDlg::OnInitDialog()
 void CFindSimpleDlg::OnOK()
 {
 	int nIndex;
-
 	if ((nIndex = m_cLibrary.GetCurSel()) == LB_ERR) {
 		::AfxMessageBox(IDS_SELECT_LIBRARY);
 		return;

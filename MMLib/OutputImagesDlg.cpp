@@ -201,7 +201,7 @@ void COutputImagesDlg::OutputImage(const CString &sParentFolder, const DATAREC &
 	SHORT mmType;
 	PSDBReadBinary(m_pPcsDB->m_oDataDB.GetFCB(), PICT1_FIELD, (LPSTR)&mmType, 2);
 	if (mmType == MMTYPE_JPG || mmType == MMTYPE_PNG) {
-		MMDownloadFile(m_pPcsDB->m_oDataDB.GetFCB(), PICT1_FIELD, (LPSTR)(LPCSTR)sFilePath);
+		MMDownloadFile(m_pPcsDB->m_oDataDB.GetFCB(), PICT1_FIELD, sFilePath);
 	} else {
 		HDIB hDIB;
 		if (MMPictureReadDB(&hDIB, m_pPcsDB->m_oDataDB.GetFCB(), PICT1_FIELD) == 0) {
@@ -219,7 +219,7 @@ void COutputImagesDlg::OutputImage(const CString &sParentFolder, const DATAREC &
 
 			sFilePath += "." + sExt;
 
-			MMPictureWriteFile(hDIB, (LPSTR)(LPCSTR)sFilePath);
+			MMPictureWriteFile(hDIB, sFilePath);
 
 			::GlobalFree(hDIB);
 		}

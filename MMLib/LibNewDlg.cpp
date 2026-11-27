@@ -157,8 +157,7 @@ void CLibNewDlg::OnReference()
 	UpdateData(TRUE);
 
 	m_sDirectory = fileDlg.GetPathName();
-	int pos = m_sDirectory.ReverseFind('\\');
-	if (pos != -1)
+	if (int pos = m_sDirectory.ReverseFind('\\'); pos != -1)
 		m_sDirectory = m_sDirectory.Mid(0, pos);
 
 	UpdateData(FALSE);

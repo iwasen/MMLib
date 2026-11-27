@@ -79,9 +79,7 @@ int CFindKeywordFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		TRACE0("Failed to create push button\n");
 		return -1;      // fail to create
 	}
-	if (!m_wndToolBar.CreateEx(&m_wndReBar, TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE | CBRS_ALIGN_TOP
-		| CBRS_TOOLTIPS | CBRS_FLYBY | CBRS_SIZE_FIXED) ||
-		!m_wndToolBar.LoadToolBar(IDR_KEYWORD))
+	if (!m_wndToolBar.CreateEx(&m_wndReBar, TBSTYLE_FLAT, WS_CHILD | WS_VISIBLE | CBRS_ALIGN_TOP | CBRS_TOOLTIPS | CBRS_FLYBY | CBRS_SIZE_FIXED) || !m_wndToolBar.LoadToolBar(IDR_KEYWORD))
 	{
 		TRACE0("Failed to create toolbar\n");
 		return -1;      // çÏê¨Ç…é∏îs

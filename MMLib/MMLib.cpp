@@ -283,7 +283,7 @@ static HDDEDATA CALLBACK DdeCallback(
 	)
 {
 	DWORD	cbData;
-	LPSTR lpStr;
+	LPCSTR lpStr;
 	struct MMLIBDATA {
 		struct {
 			char	title[64];
@@ -311,7 +311,7 @@ static HDDEDATA CALLBACK DdeCallback(
 	case XTYP_EXECUTE:
 		switch (theApp.m_nDdeMode) {
 		case DDE_TEXT:
-			lpStr = (LPSTR)DdeAccessData(hdata, &cbData);
+			lpStr = (LPCSTR)DdeAccessData(hdata, &cbData);
 			{
 				CStdioFile file;
 				if (file.Open(lpStr, CFile::modeRead | CFile::shareDenyNone)) {

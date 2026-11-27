@@ -47,7 +47,6 @@ BOOL CFindKeywordDoc::OnOpenDocument(LPCSTR /*lpszPathName*/)
 void CFindKeywordDoc::OnMakeIndex()
 {
 	CMakeIndexDlg dlg;
-
 	dlg.m_pDocument = m_pMMLibDoc;
 	dlg.DoModal();
 
